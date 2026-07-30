@@ -3,7 +3,7 @@
 The Lightstreamer Authentication and Authorization Demo is a simple example illustrating authentication and authorization mechanisms when an external 
 Web/Application Server is involved in the process.
 
-This project includes a simple MetadataProvider implementation that includes user validation and items authorization logics.
+This project includes a simple `MetadataAdapter` implementation that includes user validation and items authorization logics.
 
 
 ## Details
@@ -42,7 +42,7 @@ from `src/authmetadata_demo/adapters/AuthMetadataAdapter.java`:
 [...]
 
 if (!AuthorizationRequest.canUserSeeItems(user, items)) {
-    throw new CreditsException(-1, "User not authorized", "You are not authorized to see this item"); 
+    throw new CreditsException("User not authorized", -1, "You are not authorized to see this item"); 
 }
 
 [...]
@@ -59,9 +59,9 @@ More details and comments on how the auth/auth cycle is accomplished are availab
 
 This Adapter Set is configured and will be referenced by the clients as `AUTHDEMO`. 
 
-* The project includes two different MetadataProvider implementations; replace `AuthMetadataAdapter` with `AuthMetadataAdapterWithAuthCache` to use
+* The project includes two different `MetadataAdapter` implementations; replace `AuthMetadataAdapter` with `AuthMetadataAdapterWithAuthCache` to use
 the alternative version.
-* The project relies on the StockQuotesDataAdapter class as DataProvider implementation. This class is part of the 
+* The project relies on the `StockQuotesDataAdapter` class as `DataAdapter` implementation. This class is part of the 
 [Stock-List Demo - Java Adapter](https://github.com/Lightstreamer/Lightstreamer-example-StockList-adapter-java) project.
 
 The `adapters.xml` file for the *Authentication and Authorization Demo*, should look like this:
@@ -74,8 +74,12 @@ The `adapters.xml` file for the *Authentication and Authorization Demo*, should 
     <metadata_provider>
     
         <adapter_class>com.lightstreamer.adapters.authmetadata_demo.AuthMetadataAdapter</adapter_class>
+        <!-- <adapter_class>com.lightstreamer.adapters.authmetadata_demo.AuthMetadataAdapterWithAuthCache</adapter_class> -->
 
-        <!-- configure the dedicated pool for notifyUser call, see source code of AuthMetadataAdapter -->
+        <!-- Ensure compatibility with old versions of the demo Clients. -->
+        <support_LiteralBased_subscriptions>Y</support_LiteralBased_subscriptions>
+
+        <!-- configure the dedicated pool for loginAsync call, see source code of AuthMetadataAdapter -->
         <authentication_pool>
             <max_pending_requests>100</max_pending_requests>
             <max_queue>100</max_queue>
@@ -132,10 +136,9 @@ Assuming Maven is installed and available in your path you can build the demo by
 
 ### Related Projects
 
-* [LiteralBasedProvider Metadata Adapter](https://github.com/Lightstreamer/Lightstreamer-lib-adapter-java-inprocess#literalbasedprovider-metadata-adapter)
-
 ## Lightstreamer Compatibility Notes
 
-- Compatible with Lightstreamer SDK for Java In-Process Adapters since version 8.0.
+- Compatible with Lightstreamer SDK for Java In-Process Adapters since version 9.0.
+- For a version of this example compatible with Lightstreamer SDK for Java In-Process Adapters versions 8.x, please refer to [this tag](https://github.com/Lightstreamer/Lightstreamer-example-AuthMetadata-adapter-java/tree/XXXXXXXXXXXXXXXXXXXXX).
 - For a version of this example compatible with Lightstreamer SDK for Java Adapters versions 7.3 to 7.4, please refer to [this tag](https://github.com/Lightstreamer/Lightstreamer-example-AuthMetadata-adapter-java/tree/last_for_interface_7.4.x).
 - For a version of this example compatible with Lightstreamer SDK for Java Adapters version 6.0, please refer to [this tag](https://github.com/Lightstreamer/Lightstreamer-example-AuthMetadata-adapter-java/tree/first-release).
