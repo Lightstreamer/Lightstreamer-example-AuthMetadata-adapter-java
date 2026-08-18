@@ -27,7 +27,7 @@ public class AuthMetadataAdapter implements MetadataAdapter {
     @Override 
     public CompletionStage<SessionRequestHandler> loginAsync(LoginInfo loginInfo) {
         String user = loginInfo.getUser();
-        String token = loginInfo.getPassword();
+        String token = loginInfo.getToken();
         Map<String, String> httpHeaders = loginInfo.getHttpHeaders();
 
         //A user is logging in, we have to verify if the given token is valid for the given user:
